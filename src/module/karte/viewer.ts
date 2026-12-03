@@ -31,6 +31,40 @@ export function cesiumLaden(): Promise<Cesium> {
   return ladePromise;
 }
 
+/**
+ * Cesium im Leerlauf vorladen (z. B. kurz nach dem App-Start), damit der Tab «Hof» sofort aufgeht.
+ * Nicht bei «Datensparen» oder sehr langsamer Verbindung.
+ */
+export function cesiumVorladen(): void {
+  const netz = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (netz?.saveData || /(^|-)2g$/.test(netz?.effectiveType ?? '')) return;
+  const los = () => void cesiumLaden().catch(() => { /* beim Öffnen des Tabs erneut versuchen */ });
+  const leerlauf = (window as Window & { requestIdleCallback?: (fn: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+  if (leerlauf) leerlauf(los, { timeout: 4000 });
+  else setTimeout(los, 1500);
+}
+
+/** Geländehöhen über Sitzungen hinweg merken: Beim nächsten Öffnen steht die Kamera sofort richtig. */
+const HOEHEN_SCHLUESSEL = 'hofblick.karte.hoehen';
+function gemerkteHoehen(): Record<string, number> {
+  try {
+    return JSON.parse(localStorage.getItem(HOEHEN_SCHLUESSEL) ?? '{}') as Record<string, number>;
+  } catch {
+    return {};
+  }
+}
+function hoeheMerken(key: string, h: number): void {
+  try {
+    const alle = gemerkteHoehen();
+    alle[key] = Math.round(h * 10) / 10;
+    const keys = Object.keys(alle);
+    for (const k of keys.slice(0, Math.max(0, keys.length - 200))) delete alle[k];
+    localStorage.setItem(HOEHEN_SCHLUESSEL, JSON.stringify(alle));
+  } catch {
+    /* Speicher voll oder gesperrt: nicht schlimm */
+  }
+}
+
 export function webglVerfuegbar(): boolean {
   try {
     const c = document.createElement('canvas');
@@ -46,6 +80,8 @@ export interface KartenOptionen {
   gelaende: boolean;
   hintergrund: Hintergrund;
   creditContainer?: HTMLElement;
+  /** Gebiet, über dem die Kamera von Anfang an steht (statt über der ganzen Erde). */
+  start?: Rahmen;
 }
 
 const mitZeitlimit = <T>(p: Promise<T>, ms: number): Promise<T | undefined> =>
@@ -64,6 +100,7 @@ export class Basiskarte {
   private gelaendeProvider?: CesiumTypen.TerrainProvider;
   private gelaendeBereit?: Promise<void>;
   private zerstoert = false;
+  private kachelWarter: (() => void)[] = [];
 
   constructor(readonly C: Cesium, readonly container: HTMLElement, opt: KartenOptionen) {
     this.viewer = new C.Viewer(container, {
@@ -84,16 +121,47 @@ export class Basiskarte {
       shouldAnimate: false,
       sceneMode: opt.modus3d ? C.SceneMode.SCENE3D : C.SceneMode.SCENE2D,
       creditContainer: opt.creditContainer,
+      // Kein Sternenhimmel: spart 6 Texturen und zeigt beim Laden keinen schwarzen Weltraum.
+      skyBox: false,
+      // Handys: Kantenglättung nur per FXAA, MSAA kostet dort viel Füllrate.
+      msaaSamples: matchMedia('(pointer: coarse)').matches ? 1 : 4,
     });
     const scene = this.viewer.scene;
-    scene.globe.baseColor = C.Color.fromCssColorString('#cfd6c8');
-    scene.globe.depthTestAgainstTerrain = true;
-    scene.globe.enableLighting = false;
+    const grund = C.Color.fromCssColorString('#cfd6c8');
+    scene.backgroundColor = grund;
+    if (scene.sun) scene.sun.show = false;
+    if (scene.moon) scene.moon.show = false;
+    const globe = scene.globe;
+    globe.baseColor = grund;
+    globe.depthTestAgainstTerrain = true;
+    globe.enableLighting = false;
+    globe.showGroundAtmosphere = false;
+    // Mehr Kacheln im Speicher halten: beim Hin- und Herschieben über den Hof nichts neu laden.
+    globe.tileCacheSize = 600;
+    // Beim Laden nicht erst die ganze Ahnenreihe zeigen, sondern Kacheln für die aktuelle Sicht zuerst.
+    globe.preloadAncestors = true;
+    globe.preloadSiblings = false;
+    globe.loadingDescendantLimit = 30;
+    // Solange Kacheln nachkommen, weiterzeichnen (sonst bleibt die Karte im Render-auf-Anfrage-Modus stehen).
+    globe.tileLoadProgressEvent.addEventListener((offen: number) => {
+      if (offen > 0) this.render();
+    });
+    scene.postRender.addEventListener(() => {
+      if (!this.kachelWarter.length || !globe.tilesLoaded) return;
+      const warter = this.kachelWarter;
+      this.kachelWarter = [];
+      for (const fn of warter) fn();
+    });
     scene.postProcessStages.fxaa.enabled = true;
     scene.screenSpaceCameraController.minimumZoomDistance = 25;
     scene.screenSpaceCameraController.maximumZoomDistance = 400000;
     if (scene.skyAtmosphere) scene.skyAtmosphere.show = opt.modus3d;
     this.hintergrundSetzen(opt.hintergrund);
+    if (opt.start) {
+      // Sofort senkrecht über das Gebiet stellen, damit nicht zuerst Kacheln der ganzen Erde geladen werden.
+      const [lon, lat] = rahmenMitte(opt.start);
+      this.viewer.camera.setView({ destination: C.Cartesian3.fromDegrees(lon, lat, (this.bekannteHoehe(lon, lat) ?? 600) + 3000) });
+    }
     if (opt.gelaende) this.gelaendeBereit = this.gelaendeLaden();
     this.beobachter = new ResizeObserver(() => {
       if (this.zerstoert) return;
@@ -140,7 +208,15 @@ export class Basiskarte {
     if (an && !this.gebaeude && !this.gebaeudeLaden) {
       this.gebaeudeLaden = (async () => {
         try {
-          const ts = await this.C.Cesium3DTileset.fromUrl(URL_GEBAEUDE, { maximumScreenSpaceError: 24 });
+          // Erst Gelände und Luftbild, dann Gebäude: sonst teilen sie sich beim Start die Verbindungen.
+          await this.aufKacheln(4000);
+          if (this.zerstoert) return;
+          const ts = await this.C.Cesium3DTileset.fromUrl(URL_GEBAEUDE, {
+            maximumScreenSpaceError: 24,
+            // Gebäude erst laden, wenn die Kamera stillsteht, und nicht während eines Flugs.
+            cullRequestsWhileMoving: true,
+            preferLeaves: false,
+          });
           if (this.zerstoert) return;
           ts.show = this.gebaeudeAn;
           this.viewer.scene.primitives.add(ts);
@@ -173,10 +249,32 @@ export class Basiskarte {
     if (this.gelaendeBereit) await mitZeitlimit(this.gelaendeBereit, ms);
   }
 
+  /**
+   * Wartet (höchstens `ms`), bis die Kacheln für die aktuelle Sicht geladen und gezeichnet sind.
+   * Löst nach Ablauf trotzdem auf, damit langsame Netze die Bedienung nicht blockieren.
+   */
+  aufKacheln(ms = 4000): Promise<void> {
+    if (this.zerstoert) return Promise.resolve();
+    return new Promise((ok) => {
+      let fertig = false;
+      const einmal = () => { if (!fertig) { fertig = true; ok(); } };
+      this.kachelWarter.push(einmal);
+      setTimeout(einmal, ms);
+      this.render();
+    });
+  }
+
+  /** Schon bekannte Höhe (aus dieser Sitzung oder einer früheren), ohne Netz. */
+  bekannteHoehe(lon: number, lat: number): number | undefined {
+    const key = `${lon.toFixed(3)},${lat.toFixed(3)}`;
+    return this.geladeneHoehen.get(key) ?? gemerkteHoehen()[key];
+  }
+
   async gelaendeHoehe(lon: number, lat: number): Promise<number> {
     const key = `${lon.toFixed(3)},${lat.toFixed(3)}`;
-    const bekannt = this.geladeneHoehen.get(key);
+    const bekannt = this.bekannteHoehe(lon, lat);
     if (bekannt !== undefined) return bekannt;
+    await this.aufGelaende();
     if (!this.gelaendeProvider) return 0;
     try {
       const C = this.C;
@@ -184,6 +282,7 @@ export class Basiskarte {
       const h = r?.[0]?.height;
       if (typeof h === 'number' && Number.isFinite(h)) {
         this.geladeneHoehen.set(key, h);
+        hoeheMerken(key, h);
         return h;
       }
     } catch {

@@ -3,6 +3,8 @@ import { befehlAnbieten, modulRegistrieren } from '../../app/registry';
 import { einrichtenAnsichtBauen } from './einrichten';
 import { hofAnsichtBauen, karteZeigen } from './hof';
 import { tk } from '../../i18n/kern';
+import { aktiverBetriebId } from '../../kern/betrieb';
+import { cesiumVorladen } from './viewer';
 
 modulRegistrieren({
   name: 'karte',
@@ -11,3 +13,9 @@ modulRegistrieren({
 });
 
 befehlAnbieten('karte-zeigen', (args) => karteZeigen(typeof args.feldId === 'string' ? args.feldId : undefined));
+
+// Wer schon einen Betrieb hat, öffnet bald die Karte: CesiumJS im Leerlauf nach dem Start vorladen.
+if (typeof window !== 'undefined' && aktiverBetriebId()) {
+  if (document.readyState === 'complete') cesiumVorladen();
+  else window.addEventListener('load', () => cesiumVorladen(), { once: true });
+}

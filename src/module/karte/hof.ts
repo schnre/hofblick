@@ -143,6 +143,7 @@ class HofAnsicht {
         gelaende: true,
         hintergrund: this.ebenenWahl.hintergrund,
         creditContainer: this.creditsEl,
+        start: this.startRahmen(),
       });
     } catch (fehler) {
       console.error('Karte konnte nicht gestartet werden:', fehler);
@@ -156,8 +157,9 @@ class HofAnsicht {
     basis.gebaeudeSetzen(this.ebenenWahl.gebaeude && basis.ist3d());
     if (this.betrieb?.standort) standortMarke(basis, this.betrieb.standort, this.betrieb.name || t('hof'));
     this.zeichnen();
-    await basis.aufGelaende(6000);
     await this.startAnsicht();
+    // Ladeanzeige stehen lassen, bis das Luftbild scharf ist (höchstens kurz), statt eine leere Fläche zu zeigen.
+    await basis.aufKacheln(2500);
     this.ladeEl.classList.add('versteckt');
     this.knoepfeEl.classList.remove('versteckt');
     this.auswahlKnopfEl.classList.remove('versteckt');
@@ -233,19 +235,21 @@ class HofAnsicht {
     return rahmenVereinen(this.felder.filter((f) => f.geometrie).map((f) => rahmen(f.geometrie!)));
   }
 
+  /** Was beim Öffnen zu sehen ist: alle Felder samt Hof, sonst die Umgebung des Hofs. */
+  private startRahmen(): Rahmen | undefined {
+    const felder = this.feldRahmen();
+    const standort = this.betrieb?.standort;
+    if (felder) return standort ? rahmenVereinen([felder, rahmenUmPunkt(standort[0], standort[1], 60)])! : felder;
+    if (standort) return rahmenUmPunkt(standort[0], standort[1], 450);
+    return undefined;
+  }
+
   private async startAnsicht(): Promise<void> {
     const basis = this.basis;
     if (!basis) return;
-    const felder = this.feldRahmen();
-    const standort = this.betrieb?.standort;
-    if (felder) {
-      const r = standort ? rahmenVereinen([felder, rahmenUmPunkt(standort[0], standort[1], 60)])! : felder;
-      await basis.zeigen(r);
-    } else if (standort) {
-      await basis.zeigen(rahmenUmPunkt(standort[0], standort[1], 450));
-    } else {
-      await basis.zeigen(SCHWEIZ, { schraegGrad: 90 });
-    }
+    const r = this.startRahmen();
+    if (r) await basis.zeigen(r);
+    else await basis.zeigen(SCHWEIZ, { schraegGrad: 90 });
   }
 
   private async zumHof(): Promise<void> {
