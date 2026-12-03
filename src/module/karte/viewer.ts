@@ -348,6 +348,27 @@ export class Basiskarte {
     this.render();
   }
 
+  /**
+   * Was gerade zu sehen ist: Punkt in der Bildmitte und ein Radius, der ungefähr den sichtbaren Boden abdeckt.
+   * `hoeheM` ist die Kamerahöhe über Boden (zum Erkennen «zu weit weg»).
+   */
+  sichtBereich(): { mitte: Position; radiusM: number; hoeheM: number } | undefined {
+    const C = this.C;
+    const canvas = this.viewer.scene.canvas;
+    const mitte = this.punktAusBildschirm(new C.Cartesian2(canvas.clientWidth / 2, canvas.clientHeight / 2));
+    if (!mitte) return undefined;
+    const kamera = this.viewer.camera.positionCartographic;
+    const boden = this.viewer.scene.globe.getHeight(kamera) ?? this.bekannteHoehe(mitte[0], mitte[1]) ?? 0;
+    const hoeheM = Math.max(1, kamera.height - boden);
+    // In der Schrägansicht reicht der Blick weiter als die Höhe; 2D: halbe Bildbreite ≈ Höhe.
+    return { mitte, radiusM: hoeheM * (this.ist3d() ? 1.3 : 1), hoeheM };
+  }
+
+  /** Meldet, wenn die Kamera zur Ruhe kommt (nach Verschieben, Zoomen, Flug). Gibt die Abmeldung zurück. */
+  beiBewegungEnde(fn: () => void): () => void {
+    return this.viewer.camera.moveEnd.addEventListener(fn);
+  }
+
   // ------------------------------------------------------------ Eingaben
 
   /** Tippen auf die Karte: liefert [lon, lat] des getroffenen Bodenpunkts. */

@@ -207,3 +207,10 @@ body[data-route='einrichten'] .buehne { margin-left: 0; padding-bottom: 0; }
 .hof-cesium-credits .cesium-credit-logoContainer, .hof-cesium-credits .cesium-credit-textContainer { position: static; }
 .einr-karte-cesium .cesium-viewer-bottom { left: auto !important; right: 0 !important; }
 .einr-karte-cesium .cesium-widget-credits { color: #fff; }
+
+/* ---------- Felder hinzufügen (Tab «Hof») ---------- */
+.hinzu-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hinzu-kopf h2 { margin: 0; font-size: 20px; }
+.hinzu-suche { margin-top: 10px; }
+.hinzu-treffer { margin: 8px 0 0; max-height: 40vh; overflow-y: auto; }
+.hinzu-status { margin-top: 10px; }
