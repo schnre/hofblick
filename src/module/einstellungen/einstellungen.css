@@ -1,0 +1,17 @@
+/* Modul «einstellungen»: Ergänzungen zum Design-System in src/ui/styles.css. */
+
+/* Eine Zeile, die ein Segment-Element über die ganze Breite zeigt (statt der schmalen Standardbreite). */
+.zeile.einst-voll { padding-top: 8px; padding-bottom: 8px; }
+.zeile.einst-voll .segmente { flex: 1 1 auto; min-width: 0; }
+
+/* Quellen dürfen umbrechen. */
+.einst-quelle { white-space: normal; overflow: visible; font-size: 15px; color: var(--text-2); }
+
+/* Tippflächen mindestens 48 px: Segmente (Label, Darstellung) und Auswahlfelder. */
+.einst-voll .segmente { min-height: 48px; }
+.einst-voll .segment { min-height: 44px; font-size: 15px; }
+.feld-zeile select { min-height: 48px; }
+
+/* Fehlermeldung im Betriebsformular */
+.form-fehler { margin: 4px 0 12px; padding: 12px 14px; border-radius: 12px; background: var(--rot-weich); color: var(--rot); font-size: 16px; font-weight: 600; }
+.form-fehler[hidden] { display: none; }

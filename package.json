@@ -1,0 +1,29 @@
+{
+  "name": "hofblick",
+  "private": true,
+  "license": "UNLICENSED",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Hofblick – der Bauernhof in 3D: Felder, Fruchtfolge, Düngung, Stall und Kühe.",
+  "scripts": {
+    "dev": "vite",
+    "validate": "vite-node scripts/validate-daten.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "npm run validate && tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "fake-indexeddb": "^6.2.8",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vite-node": "^2.1.9",
+    "vite-plugin-static-copy": "^1.0.6",
+    "vitest": "^2.1.9"
+  },
+  "dependencies": {
+    "cesium": "^1.148.0",
+    "idb": "^8.0.4"
+  }
+}

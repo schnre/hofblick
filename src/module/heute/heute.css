@@ -1,0 +1,25 @@
+/* Modul «heute»: Ergänzungen zum Design-System in src/ui/styles.css. */
+
+.heute-kopf { display: flex; flex-direction: column; gap: 4px; }
+.heute-gruss { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+
+/* Übersicht: zwei Kacheln nebeneinander, auch auf dem Handy. */
+.heute-kacheln { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 22px; }
+.heute-kachel {
+  display: flex; flex-direction: column; gap: 4px; min-height: 96px; padding: 14px 16px;
+  border-radius: 14px; background: var(--flaeche); color: var(--text); box-shadow: var(--schatten-karte);
+  transition: opacity 0.15s;
+}
+.heute-kachel:active { opacity: 0.6; }
+.heute-kachel-kopf { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.heute-kachel-icon { width: 20px; height: 20px; color: var(--akzent); }
+.heute-kachel-wert { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.heute-kachel-unter { font-size: 13px; color: var(--text-2); }
+
+/* Einträge */
+.heute-emoji { flex: none; width: 32px; font-size: 24px; line-height: 1; text-align: center; }
+.heute-gruppe-ueberfaellig .gruppe-titel { color: var(--rot); }
+.heute-fehler { margin: 0 16px; font-size: 13px; color: var(--text-2); }
+
+/* Listenende: Platz, damit der «+»-Knopf (60 px, schwebend) die letzten Zeilen (z. B. Datumspillen) nicht überdeckt. */
+.mit-plus .seite-inhalt { padding-bottom: 96px; }

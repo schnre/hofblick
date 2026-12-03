@@ -1,0 +1,54 @@
+{
+ "results": [
+  {
+   "layerBodId": "ch.blw.landwirtschaftliche-nutzungsflaechen",
+   "layerName": "Nutzungsflächen",
+   "featureId": "101",
+   "id": "101",
+   "attributes": {
+    "id": 101,
+    "t_id": "CH880000101",
+    "nutzungsidentifikator": "CH880000101",
+    "lnf_code": 513,
+    "nutzung_de": "Winterweizen (ohne Futterweizen swiss granum)",
+    "nutzung_fr": "Blé d'automne (sans blé fourrager swiss granum)",
+    "nutzung_it": "Frumento autunnale",
+    "hauptkategorie_de": "Getreide",
+    "bff_qualitaet_1": null,
+    "bewirtschaftungsgrad": 100,
+    "flaeche_m2": 15000,
+    "bur_nr": "12345678",
+    "bezugsjahr": 20250101
+   },
+   "geometry": {
+    "rings": [
+     [
+      [
+       8.9054805,
+       47.6295517
+      ],
+      [
+       8.9054805,
+       47.6304561
+      ],
+      [
+       8.9074799,
+       47.6304561
+      ],
+      [
+       8.9074799,
+       47.6295517
+      ],
+      [
+       8.9054805,
+       47.6295517
+      ]
+     ]
+    ],
+    "spatialReference": {
+     "wkid": 4326
+    }
+   }
+  }
+ ]
+}

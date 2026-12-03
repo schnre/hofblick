@@ -1,0 +1,14 @@
+{
+ "results": [
+  {
+   "layerBodId": "ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill",
+   "featureId": "4571",
+   "id": "4571",
+   "properties": {
+    "gemname": "Herdern",
+    "kanton": "TG",
+    "gde_nr": 4571
+   }
+  }
+ ]
+}

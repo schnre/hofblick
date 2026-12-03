@@ -1,0 +1,162 @@
+/* Modul «felder»: nur CSS-Variablen aus src/ui/styles.css, keine festen Farben ausser Kulturfarben. */
+
+/* ---------- Liste ---------- */
+.zusammenfassung { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 14px; }
+.zahl-karte { background: var(--flaeche); border-radius: 12px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.zahl-gross { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.zahl-klein { font-size: 13px; color: var(--text-2); text-align: center; overflow: hidden; text-overflow: ellipsis; max-width: 100%; white-space: nowrap; }
+.sortierung { margin-bottom: 8px; }
+.sortierung .segmente { min-height: 48px; }
+.sortierung .segment { font-size: 15px; min-height: 44px; }
+.werkzeuge.versteckt { display: none; }
+.felder-liste .abschnitte:empty, .feldakte .abschnitte:empty { display: none; }
+.feld-zeile-liste { min-height: 60px; }
+.feld-zeile-liste.inaktiv { opacity: 0.6; }
+.feld-zeile-liste .kultur-punkt { width: 18px; height: 18px; }
+.zeile-unter { font-size: 15px; }
+.inaktiv-umschalter { display: block; margin: 4px auto 18px; min-height: 48px; font-size: 16px; }
+.zentriert { text-align: center; }
+.leer-knoepfe { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; width: 100%; max-width: 320px; }
+.leer-knoepfe .knopf-primaer, .leer-knoepfe .knopf-sekundaer { margin-top: 0; }
+
+/* ---------- Feldakte ---------- */
+.zurueck { display: inline-flex; align-items: center; gap: 2px; }
+.zurueck .icon { width: 22px; height: 22px; }
+.feld-kopf { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
+.umriss { width: 72px; height: 72px; flex: none; background: var(--flaeche); border-radius: 14px; display: grid; place-items: center; }
+.umriss svg { width: 64px; height: 64px; fill: var(--akzent-weich); stroke: var(--akzent); stroke-width: 1.6; }
+.feld-kopf-text { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.feld-kopf-info { font-size: 17px; color: var(--text-2); }
+.feld-notiz { margin: 0; font-size: 15px; color: var(--text-2); }
+.knopf-reihe .knopf-primaer, .knopf-reihe .knopf-sekundaer { min-height: 52px; }
+.knopf-reihe .knopf-sekundaer { flex: 0 0 auto; }
+.vorjahre { width: 100%; margin-top: 4px; }
+
+.zeitleiste { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px var(--rand-x) 8px; margin: 0 calc(-1 * var(--rand-x)); scrollbar-width: none; }
+.zeitleiste::-webkit-scrollbar { display: none; }
+.zk-kachel {
+  position: relative; flex: 0 0 104px; min-height: 96px; scroll-snap-align: start; border-radius: 14px; padding: 10px 8px 8px;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 6px; text-align: left;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+}
+.zk-kachel:active { transform: scale(0.97); }
+.zk-jahr { font-size: 15px; font-weight: 700; opacity: 0.85; font-variant-numeric: tabular-nums; }
+.zk-kultur { font-size: 13.5px; font-weight: 600; line-height: 1.15; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; max-width: 100%; }
+.zk-mehr { position: absolute; top: 8px; right: 8px; font-size: 12px; font-weight: 700; background: rgb(0 0 0 / 0.28); color: #fff; border-radius: 9px; padding: 1px 6px; }
+.zk-kachel.leer { background: var(--flaeche); border: 2px dashed var(--text-3); box-shadow: none; color: var(--text-2); }
+.zk-kachel.leer .zk-kultur { font-size: 26px; font-weight: 400; color: var(--akzent); }
+.zk-kachel.aktuell { outline: 3px solid var(--akzent); outline-offset: 2px; }
+.zk-kachel.zukunft:not(.leer) { opacity: 0.85; }
+
+.abschnitt-kopf .gruppe-titel { margin-bottom: 7px; }
+.abschnitt-kopf .text-knopf { min-height: 48px; font-size: 16px; font-weight: 600; }
+.massnahme-zeile { padding: 0; }
+.massnahme-haupt { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 10px 0 10px 16px; min-height: 56px; text-align: left; }
+.massnahme-haupt:active { opacity: 0.5; }
+.massnahme-emoji { font-size: 24px; width: 30px; text-align: center; flex: none; }
+.zeile .massnahme-emoji { margin-right: 0; }
+.massnahme-zeile .zeile-aktion { width: 48px; height: 48px; margin-right: 4px; }
+.leer-zeile { color: var(--text-2); font-size: 15px; }
+.proben-kopf { align-items: center; padding-right: 4px; }
+.proben-kopf .pille { margin-top: 15px; }
+.vorschlaege-block { margin: -6px 0 18px; }
+.chip.aktiv { font-weight: 600; }
+
+/* ---------- Formularzeilen ---------- */
+.feld-segmente { flex: 1; min-width: 0; }
+.feld-segmente .segmente { min-height: 48px; }
+.feld-segmente .segment { font-size: 15px; min-height: 44px; padding: 6px 6px; }
+.feld-segmente.rechts { display: flex; justify-content: flex-end; }
+.feld-zeile.mehrzeilig { align-items: flex-start; flex-wrap: wrap; }
+.feld-zeile.mehrzeilig label { flex: 1 0 100%; padding-top: 8px; }
+.feld-zeile.mehrzeilig textarea { flex: 1 0 100%; text-align: left; }
+.feld-zeile select { appearance: none; -webkit-appearance: none; direction: rtl; padding-right: 4px; }
+.feld-zeile input[type='date'] { text-align: right; min-height: 48px; }
+.feld-zeile input, .feld-zeile select { min-height: 48px; }
+.feld-rechts { margin-left: auto; }
+.zeile-wert { margin-left: auto; color: var(--text-2); font-size: 17px; text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wert-zeile .zeile-titel { flex: 0 0 auto; }
+.verd-zeile { flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+.verd-zeile .feld-label { flex: 1 0 100%; }
+.verd-zeile .chip-wolke { flex: 1 0 100%; }
+.klasse-zeile { flex-wrap: wrap; }
+.klasse-zeile .feld-label { flex: 1 0 100%; padding-top: 4px; }
+.klasse-zeile .feld-segmente { flex: 1 0 100%; }
+.naehrstoffe { margin: 8px 4px 16px; padding: 12px 14px; border-radius: 12px; background: var(--akzent-weich); color: var(--text); font-size: 15px; font-weight: 600; }
+.naehrstoffe.versteckt { display: none; }
+.gruppe-fuss:empty { display: none; }
+.text-knopf { min-height: 48px; }
+
+/* ---------- Kulturwahl ---------- */
+.kulturwahl-liste .zeile { min-height: 56px; }
+
+/* ---------- Arbeit erfassen ---------- */
+.erfassen { display: flex; flex-direction: column; min-height: 100%; }
+.erf-titel { margin: 4px 4px 14px; font-size: 26px; line-height: 1.15; font-weight: 700; }
+.erf-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; min-height: 44px; }
+.erf-felder-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 20px; background: var(--akzent-weich); color: var(--akzent); font-size: 15px; font-weight: 600; margin-left: auto; }
+.erf-felder-chip .aendern { font-weight: 500; text-decoration: underline; }
+.erf-suche { display: flex; align-items: center; gap: 8px; }
+.erf-suche .suchfeld { flex: 1; min-width: 0; height: 48px; }
+.erf-suche .text-knopf { flex: none; font-weight: 600; }
+.erf-fuss {
+  position: sticky; bottom: 0; z-index: 2; margin: 18px -16px -24px; padding: 12px 16px calc(14px + var(--sicher-unten));
+  background: linear-gradient(to bottom, transparent, var(--bg) 24%);
+}
+.erf-fuss .knopf-primaer { width: 100%; min-height: 56px; font-size: 18px; }
+.erf-fuss .knopf-primaer:disabled { background: var(--fuellung); color: var(--text-2); }
+.erf-fuss .knopf-primaer:disabled:active { transform: none; opacity: 1; }
+.haken { width: 28px; height: 28px; border-radius: 50%; flex: none; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--text-3); color: var(--akzent-text); }
+.haken.an { background: var(--akzent); box-shadow: none; }
+.haken .icon { width: 18px; height: 18px; stroke-width: 3; }
+.kachel-raster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.kachel {
+  background: var(--flaeche); border-radius: 18px; min-height: 104px; padding: 10px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: var(--schatten-karte); transition: transform 0.1s, background-color 0.15s;
+}
+.kachel:active { transform: scale(0.95); background: var(--akzent-weich); }
+.kachel-emoji { font-size: 38px; line-height: 1; }
+.kachel-text { font-size: 15px; font-weight: 600; text-align: center; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+.datum-zeile { padding: 10px 12px; }
+.datum-wahl { display: flex; flex-direction: column; gap: 10px; }
+.datum-wahl .chip-wolke { flex-wrap: nowrap; }
+.datum-chip { flex: 1; height: 48px; justify-content: center; padding: 0 8px; font-size: 16px; white-space: nowrap; }
+.datum-eingabe { width: 100%; min-height: 48px; border-radius: 10px; border: 0; background: var(--fuellung); padding: 0 12px; font-size: 17px; }
+.vorschlaege .chip { height: 48px; }
+@media (min-width: 700px) { .kachel-raster { gap: 14px; } .kachel { min-height: 120px; } }
+
+.gruppe > .zeile + .feld-zeile::before, .gruppe > .feld-zeile + .zeile::before { content: ''; position: absolute; top: 0; right: 0; left: 16px; height: 0.5px; background: var(--trenner); }
+.gruppe > .zeile-knopf + .feld-zeile, .gruppe > .feld-zeile + .zeile-knopf { position: relative; }
+.gruppe-fuss + .gruppe-block { margin-top: 10px; }
+
+/* Tippflächen mindestens 48 px (AGENTEN.md): Suchfeld und Chips in Formularen und Listen. */
+.such-bereich .suchfeld { height: 48px; border-radius: 12px; }
+.verd-zeile .chip-wolke.gross .chip, .zusatz-block .chip-wolke.gross .chip { height: 48px; }
+
+/* Listenende: Platz, damit der «+»-Knopf (60 px, schwebend) die letzten Zeilen nicht überdeckt. */
+.mit-plus .seite-inhalt { padding-bottom: 96px; }
+
+/* ---------- Fehler und Warnungen in Formularen ---------- */
+.form-fehler {
+  margin: 4px 0 12px; padding: 12px 14px; border-radius: 12px; background: var(--rot-weich); color: var(--rot);
+  font-size: 16px; font-weight: 600; line-height: 1.3;
+}
+.form-fehler[hidden] { display: none; }
+.erf-fuss .form-fehler { margin: 0 0 10px; }
+.feld-zeile.fehlerhaft, .zeile.fehlerhaft { box-shadow: inset 3px 0 0 var(--rot); background: var(--rot-weich); }
+.form-warnung {
+  display: flex; gap: 12px; align-items: flex-start; margin: 4px 0 14px; padding: 14px 16px; border-radius: 12px;
+  background: var(--gelb-weich); color: var(--text); border: 1.5px solid var(--gelb); font-size: 16px; font-weight: 600; line-height: 1.35;
+}
+.form-warnung-icon { font-size: 24px; line-height: 1.1; flex: none; }
+
+/* ---------- Grünland: Nutzung ---------- */
+.intensitaet-zeile { min-height: 60px; align-items: center; text-align: left; }
+.intensitaet-zeile .zeile-unter { white-space: normal; }
+.feld-kopf-nutzung { font-size: 15px; font-weight: 600; color: var(--akzent); }
+.gruenland-block.versteckt { display: none; }
+.zusatz-block.versteckt { display: none; }
+
+.feld-segmente.voll { flex: 1 0 100%; padding-bottom: 8px; }
+.gruenland-block > .form-hilfe, .gruenland-block > :last-child { margin-bottom: 16px; }
+.gruenland-block + * { margin-top: 16px; }

@@ -1,0 +1,250 @@
+{
+ "results": [
+  {
+   "layerBodId": "ch.blw.landwirtschaftliche-nutzungsflaechen",
+   "layerName": "Nutzungsflächen",
+   "featureId": "101",
+   "id": "101",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       8.9054805,
+       47.6295517
+      ],
+      [
+       8.9074799,
+       47.6295517
+      ],
+      [
+       8.9074799,
+       47.6304561
+      ],
+      [
+       8.9054805,
+       47.6304561
+      ],
+      [
+       8.9054805,
+       47.6295517
+      ]
+     ]
+    ]
+   },
+   "type": "Feature",
+   "properties": {
+    "id": 101,
+    "t_id": "CH880000101",
+    "nutzungsidentifikator": "CH880000101",
+    "lnf_code": 513,
+    "nutzung_de": "Winterweizen (ohne Futterweizen swiss granum)",
+    "nutzung_fr": "Blé d'automne (sans blé fourrager swiss granum)",
+    "nutzung_it": "Frumento autunnale",
+    "hauptkategorie_de": "Getreide",
+    "bff_qualitaet_1": null,
+    "bewirtschaftungsgrad": 100,
+    "flaeche_m2": 15000,
+    "bur_nr": "12345678",
+    "bezugsjahr": 20250101
+   }
+  },
+  {
+   "layerBodId": "ch.blw.landwirtschaftliche-nutzungsflaechen",
+   "layerName": "Nutzungsflächen",
+   "featureId": "102",
+   "id": "102",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       8.9078798,
+       47.6294613
+      ],
+      [
+       8.9105457,
+       47.6294613
+      ],
+      [
+       8.9105457,
+       47.6301848
+      ],
+      [
+       8.9078798,
+       47.6301848
+      ],
+      [
+       8.9078798,
+       47.6294613
+      ]
+     ]
+    ]
+   },
+   "type": "Feature",
+   "properties": {
+    "id": 102,
+    "t_id": "CH880000102",
+    "nutzungsidentifikator": "CH880000102",
+    "lnf_code": 601,
+    "nutzung_de": "Kunstwiesen (ohne Weiden)",
+    "nutzung_fr": "Prairies artificielles (sans pâturages)",
+    "nutzung_it": "Prati artificiali",
+    "hauptkategorie_de": "Kunstwiesen",
+    "bff_qualitaet_1": null,
+    "bewirtschaftungsgrad": 100,
+    "flaeche_m2": 16000,
+    "bur_nr": "12345678",
+    "bezugsjahr": 20250101
+   }
+  },
+  {
+   "layerBodId": "ch.blw.landwirtschaftliche-nutzungsflaechen",
+   "layerName": "Nutzungsflächen",
+   "featureId": "103",
+   "id": "103",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       8.905747,
+       47.630637
+      ],
+      [
+       8.9073466,
+       47.630637
+      ],
+      [
+       8.9073466,
+       47.6314509
+      ],
+      [
+       8.905747,
+       47.6314509
+      ],
+      [
+       8.905747,
+       47.630637
+      ]
+     ]
+    ]
+   },
+   "type": "Feature",
+   "properties": {
+    "id": 103,
+    "t_id": "CH880000103",
+    "nutzungsidentifikator": "CH880000103",
+    "lnf_code": 611,
+    "nutzung_de": "Extensiv genutzte Wiesen (ohne Weiden)",
+    "nutzung_fr": "Prairies extensives (sans pâturages)",
+    "nutzung_it": "Prati sfruttati in modo estensivo",
+    "hauptkategorie_de": "Dauerwiesen",
+    "bff_qualitaet_1": null,
+    "bewirtschaftungsgrad": 100,
+    "flaeche_m2": 10800,
+    "bur_nr": "12345678",
+    "bezugsjahr": 20250101
+   }
+  },
+  {
+   "layerBodId": "ch.blw.landwirtschaftliche-nutzungsflaechen",
+   "layerName": "Nutzungsflächen",
+   "featureId": "105",
+   "id": "105",
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        8.9030811,
+        47.6278334
+       ],
+       [
+        8.9044141,
+        47.6278334
+       ],
+       [
+        8.9044141,
+        47.6287378
+       ],
+       [
+        8.9030811,
+        47.6287378
+       ],
+       [
+        8.9030811,
+        47.6278334
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        8.9046807,
+        47.6278334
+       ],
+       [
+        8.9054805,
+        47.6278334
+       ],
+       [
+        8.9054805,
+        47.6287378
+       ],
+       [
+        8.9046807,
+        47.6287378
+       ],
+       [
+        8.9046807,
+        47.6278334
+       ]
+      ]
+     ]
+    ]
+   },
+   "type": "Feature",
+   "properties": {
+    "id": 105,
+    "t_id": "CH880000105",
+    "nutzungsidentifikator": "CH880000105",
+    "lnf_code": 617,
+    "nutzung_de": "Übrige Dauerweiden (Übrige Weiden, ohne Weiden)",
+    "nutzung_fr": "Autres pâturages",
+    "nutzung_it": "Altri pascoli",
+    "hauptkategorie_de": "Weiden",
+    "bff_qualitaet_1": null,
+    "bewirtschaftungsgrad": 100,
+    "flaeche_m2": 11000,
+    "bur_nr": "12345678",
+    "bezugsjahr": 20250101
+   }
+  }
+ ]
+}

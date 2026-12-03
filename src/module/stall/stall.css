@@ -1,0 +1,142 @@
+/* Modul Stall – nur CSS-Variablen der App verwenden (Hell/Dunkel/Kontrast hoch). */
+
+/* Kennzahlen */
+.st-kennzahlen { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--rand-x)) 14px; padding: 0 var(--rand-x); }
+.st-kennzahlen::-webkit-scrollbar { display: none; }
+.st-kennzahl { flex: 1 0 128px; background: var(--flaeche); border-radius: 14px; padding: 12px 14px; text-align: left; min-height: 76px; display: flex; flex-direction: column; justify-content: center; }
+button.st-kennzahl:active { background: var(--fuellung-2); }
+.st-kachel-zahl { font-size: 28px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.st-kachel-text { font-size: 14px; color: var(--text-2); }
+.st-kachel-unter { font-size: 12px; color: var(--text-2); }
+.st-kennzahl.rot .st-kachel-zahl { color: var(--rot); }
+
+/* Liste */
+.st-name { display: flex; align-items: baseline; gap: 8px; font-size: 19px; font-weight: 600; }
+.st-ohr { white-space: nowrap; font-size: 13px; font-weight: 400; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.st-tierzeile-gross { min-height: 60px; }
+.st-abgaenge { display: block; margin: 8px auto 14px; min-height: 48px; }
+.st-leer-knoepfe { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; width: min(320px, 100%); }
+.st-leer-knoepfe .knopf-primaer, .st-leer-knoepfe .knopf-sekundaer { width: 100%; }
+.st-haken {
+  flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  box-shadow: inset 0 0 0 2px var(--text-3); color: var(--akzent-text);
+}
+.st-haken.an { background: var(--akzent); box-shadow: none; }
+.st-haken .icon { width: 20px; height: 20px; stroke-width: 3; }
+.st-auswahlleiste {
+  position: fixed; left: 0; right: 0; z-index: 36; bottom: calc(var(--tabbar-h) + var(--sicher-unten));
+  background: var(--glas); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 -0.5px 0 var(--trenner); padding: 10px var(--rand-x) 12px;
+}
+.st-auswahlleiste[hidden] { display: none; }
+.st-auswahl-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.st-auswahl-knoepfe { display: flex; gap: 10px; }
+.st-auswahl-knoepfe button:disabled { opacity: 0.4; }
+body.stall-auswahl .plus-knopf { display: none; }
+body.stall-auswahl .buehne { padding-bottom: calc(var(--tabbar-h) + var(--sicher-unten) + 130px); }
+@media (min-width: 900px) { .st-auswahlleiste { left: 230px; bottom: 0; } }
+
+/* Kuhkarte */
+.st-kopf { display: flex; gap: 14px; align-items: center; margin: 4px 0 16px; }
+.st-foto { width: 72px; height: 72px; border-radius: 50%; background: var(--akzent-weich); display: grid; place-items: center; font-size: 38px; flex: none; }
+.st-kopf-text { min-width: 0; }
+.st-kopf-ohr { font-size: 15px; color: var(--text-2); font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+.st-pillen { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.st-kopf .st-pillen { margin: 0; }
+.st-sperre { display: flex; gap: 14px; align-items: center; background: var(--rot); color: #fff; border-radius: 14px; padding: 16px; margin: 0 0 12px; }
+.st-sperre strong { font-size: 20px; }
+.st-sperre p { margin: 2px 0 0; font-size: 16px; font-weight: 600; }
+.st-sperre-emoji { font-size: 34px; }
+:root[data-kontrast='hoch'] .st-sperre { background: #b00020; border: 2px solid #000; }
+.st-schnell { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0 0 18px; }
+@media (min-width: 560px) { .st-schnell { grid-template-columns: repeat(4, 1fr); } }
+.st-kachel {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 84px; padding: 10px;
+  background: var(--flaeche); border-radius: 14px; font-size: 17px; font-weight: 600; color: var(--text);
+  box-shadow: inset 0 0 0 0.5px var(--trenner);
+}
+.st-kachel:active { background: var(--akzent-weich); transform: scale(0.97); }
+.st-kachel.klein { min-height: 64px; flex-direction: row; gap: 10px; font-size: 16px; }
+.st-kachel-emoji { font-size: 28px; line-height: 1; }
+.st-kachel.klein .st-kachel-emoji { font-size: 24px; }
+.st-kacheln { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
+@media (min-width: 700px) { .st-kacheln { grid-template-columns: repeat(3, 1fr); } }
+.st-wert { justify-content: space-between; gap: 16px; }
+.st-wert-label { color: var(--text-2); font-size: 16px; flex: none; }
+.st-wert-text { text-align: right; font-weight: 500; font-size: 17px; }
+.st-wert.warn .st-wert-text { color: var(--gelb); font-weight: 700; }
+.st-wert.rot .st-wert-text { color: var(--rot); font-weight: 700; }
+a.st-wert .st-wert-text { text-align: left; flex: 1; }
+.st-abschnitte:empty { display: none; }
+.st-abschnitte { margin-bottom: 8px; }
+.st-milch { padding-bottom: 4px; }
+.st-grafik-huelle { padding: 10px 12px 4px; }
+.st-grafik { width: 100%; height: auto; display: block; }
+.st-linie { stroke: var(--akzent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.st-punkt { fill: var(--akzent); opacity: 0.55; }
+.st-punkt-letzt { fill: var(--akzent); }
+.st-raster { stroke: var(--trenner); stroke-width: 0.5; stroke-dasharray: 3 3; }
+.st-achse { fill: var(--text-2); font-size: 10px; }
+.st-ereignis { align-items: flex-start; }
+.st-ereignis-emoji { font-size: 24px; width: 32px; text-align: center; flex: none; }
+.st-ereignis-datum { font-size: 14px; color: var(--text-2); flex: none; white-space: nowrap; }
+.st-ereignis .zeile-unter { white-space: normal; }
+
+/* Erfassen */
+.st-schritt-titel { margin: 4px 0 4px; font-size: 22px; font-weight: 700; }
+.st-fuss { position: sticky; bottom: 0; padding: 12px 0 4px; background: linear-gradient(to top, var(--bg) 70%, transparent); margin-top: 10px; z-index: 2; }
+.st-fuss .knopf-primaer { width: 100%; }
+.st-hinweis { color: var(--text-2); font-size: 14px; margin: 6px 4px 14px; }
+.st-fehler { color: var(--rot); background: var(--rot-weich); border-radius: 12px; padding: 10px 14px; font-size: 16px; font-weight: 600; line-height: 1.3; margin: 8px 0; }
+.st-fuss .st-fehler { margin: 0 0 10px; }
+.st-fehler[hidden] { display: none; }
+.st-formular .gruppe { margin-bottom: 8px; }
+.st-gruppe { margin-top: 12px; }
+.st-datum-chips { display: flex; gap: 8px; margin: 8px 0 10px; }
+.st-datum-chips .chip { height: 48px; padding: 0 18px; }
+.st-segmente-zeile { flex-wrap: wrap; }
+.st-segmente-zeile .segmente { flex: 1; min-width: 200px; min-height: 48px; }
+.st-segmente-zeile .segment { min-height: 44px; font-size: 15px; }
+.st-frist-hinweis { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.st-tierzeile { gap: 10px; padding: 4px 12px; }
+.st-tierzeile.gewaehlt { background: var(--akzent-weich); }
+.st-tierzeile-text { flex: 1; min-width: 0; min-height: 52px; display: flex; flex-direction: column; justify-content: center; text-align: left; }
+.st-tierzeile-text .zeile-titel { font-size: 18px; font-weight: 600; }
+.st-milchzeile { cursor: pointer; }
+.st-milch-eingabe { width: 96px; flex: none; text-align: right; font-size: 22px; font-weight: 600; min-height: 48px; border-radius: 10px; border: 0; background: var(--fuellung); padding: 0 12px; }
+.st-milchzeile .einheit { color: var(--text-2); width: 24px; }
+.st-zaehler { margin-top: 10px; font-weight: 600; }
+.st-link { display: block; margin: 8px auto; min-height: 48px; }
+.st-unter { display: contents; }
+.st-unter[hidden] { display: none; }
+
+/* Import */
+.st-datei { display: flex; width: 100%; cursor: pointer; margin-top: 8px; }
+.st-pillen { display: flex; flex-wrap: wrap; gap: 6px; }
+.st-tabelle-huelle { overflow-x: auto; margin: 10px 0; border-radius: 12px; background: var(--flaeche); }
+.st-tabelle { border-collapse: collapse; font-size: 13px; white-space: nowrap; width: 100%; }
+.st-tabelle th, .st-tabelle td { padding: 6px 10px; text-align: left; border-bottom: 0.5px solid var(--trenner); }
+.st-tabelle th { color: var(--text-2); font-weight: 600; }
+.st-tabelle .an { background: var(--akzent-weich); }
+.st-fehlerliste { margin: 8px 0; padding-left: 20px; color: var(--rot); font-size: 14px; }
+.st-import .feld-zeile select { min-height: 44px; }
+.st-vorschau { margin-top: 8px; }
+
+.st-pille { align-self: flex-start; margin-top: 4px; }
+
+/* Tippflächen mindestens 48 px (AGENTEN.md): Formularfelder, Filter-Chips, Suchfeld, Haken. */
+.feld-zeile input, .feld-zeile select { min-height: 48px; }
+.stall-herde .chip { height: 48px; padding: 0 18px; }
+.stall-herde .suchfeld, .st-erfassen .suchfeld { height: 48px; border-radius: 12px; }
+.st-haken { position: relative; }
+.st-haken::after { content: ''; position: absolute; inset: -8px; }
+.feld-zeile.fehlerhaft { box-shadow: inset 3px 0 0 var(--rot); background: var(--rot-weich); }
+
+/* Listenende: Platz, damit der «+»-Knopf (60 px, schwebend) die letzten Zeilen nicht überdeckt. */
+.mit-plus .seite-inhalt { padding-bottom: 96px; }
+
+/* Kuhkarte: Hinweis «lange Güstzeit» (kein Alarm, aber sichtbar) */
+.st-guest { background: var(--gelb-weich); box-shadow: inset 0 0 0 1.5px var(--gelb); margin-bottom: 12px; }
+.st-guest strong { font-size: 17px; }
+.st-guest p { color: var(--text); }
+.st-guest-emoji { color: inherit; }
