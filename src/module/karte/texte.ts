@@ -55,6 +55,27 @@ export const t = texte('karte', {
     keineFelderText: 'Felder kannst du von der Karte übernehmen oder von Hand erfassen.',
     erfassenFehlt: 'Das Erfassen von Arbeiten ist noch nicht verfügbar.',
 
+    // Felder hinzufügen und zusammenführen
+    felderHinzufuegen: 'Felder hinzufügen',
+    felderAufKarte: 'Felder auf der Karte wählen',
+    hinzuTitel: 'Felder hinzufügen',
+    hinzuHinweis: 'Tippe die Flächen an, die zu deinem Betrieb gehören. Schiebe die Karte, um anderswo zu suchen.',
+    hinzuOrtSuchen: 'Ort oder Adresse suchen',
+    hinzuNaeher: 'Zoome näher heran, um Flächen zu sehen.',
+    hinzuSchonFeld: 'Diese Fläche ist schon eines deiner Felder.',
+    hinzuUebernehmenLeer: 'Flächen antippen',
+    hinzuUebernehmenEins: '1 Feld hinzufügen',
+    hinzuUebernehmenMehr: '{n} Felder hinzufügen',
+    hinzuFertigEins: '1 Feld hinzugefügt ({flaeche})',
+    hinzuFertigMehr: '{n} Felder hinzugefügt ({flaeche})',
+    hinzuBur: 'Alle Flächen mit meiner BUR-Nr. {bur} suchen',
+    hinzuBurGefunden: '{n} neue Flächen mit deiner BUR-Nr. gefunden und ausgewählt.',
+    hinzuBurNichts: 'Keine weiteren Flächen mit deiner BUR-Nr. gefunden.',
+    zusammenfuehren: 'Zusammenführen',
+    zusammenfuehrenLaeuft: 'Wird zusammengeführt …',
+    zusammengefuehrt: '{n} Felder zu «{name}» zusammengeführt ({flaeche})',
+    zusammenfuehrenFehler: 'Zusammenführen hat nicht geklappt. Es wurde nichts verändert.',
+
     // Einrichtung
     schrittVon: 'Schritt {n} von {von}',
     willkommenTitel: 'Willkommen bei Hofblick',

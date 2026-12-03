@@ -12,7 +12,9 @@ import { toast } from '../../ui/toast';
 import { kulturFarbe, kulturHolen } from '../agronomie';
 import { punktInFlaeche, rahmen, rahmenUmPunkt, rahmenVereinen, type Position, type Rahmen } from './geometrie';
 import { kulturenProFeld, legende, type KulturInfo } from './hofdaten';
+import { FelderHinzufuegen } from './hinzufuegen';
 import { t } from './texte';
+import { felderZusammenfuehren } from './zusammenfuehren';
 import { Basiskarte, FlaechenEbene, karteErstellen, standortMarke, webglVerfuegbar, type FlaecheDarstellung, type Hintergrund } from './viewer';
 import './karte.css';
 
@@ -61,6 +63,8 @@ class HofAnsicht {
   private auswahlModus = false;
   private gewaehlt = new Set<string>();
   private wunschFeld: string | undefined;
+  private hinzu?: FelderHinzufuegen;
+  private fuehrtZusammen = false;
   private ebenenWahl: EbenenWahl = { ...STANDARD_EBENEN, ...(zuletztLesen<Partial<EbenenWahl>>('karte.ebenen') ?? {}) };
   private abmelden: (() => void)[] = [];
 
@@ -73,6 +77,7 @@ class HofAnsicht {
       this.ansichtKnopf,
       knopf('standort', t('zumHof'), () => void this.zumHof()),
       knopf('liste', t('legende'), () => this.panelUmschalten('legende')),
+      knopf('plus', t('felderHinzufuegen'), () => this.hinzufuegenStarten()),
     );
     const unten = h('div', { class: 'hof-unten' },
       h('div', { class: 'hof-quelle' }, h('span', {}, t('quelle')), this.creditsEl),
@@ -123,6 +128,7 @@ class HofAnsicht {
 
   private verlassen(): void {
     this.aktiv = false;
+    this.hinzu?.beenden([]);
     this.basis?.pausieren(true);
     document.body.classList.remove('hof-blatt-offen');
   }
@@ -282,6 +288,10 @@ class HofAnsicht {
 
   private geklickt(p: Position): void {
     this.panelSchliessen();
+    if (this.hinzu) {
+      this.hinzu.geklickt(p);
+      return;
+    }
     const treffer = this.felder
       .filter((f) => f.geometrie && punktInFlaeche(p, f.geometrie))
       .sort((a, b) => a.flaecheAren - b.flaecheAren)[0];
@@ -415,6 +425,16 @@ class HofAnsicht {
   // ------------------------------------------------------------ Info-Blatt unten
 
   private blattAktualisieren(): void {
+    if (this.hinzu) {
+      // Dasselbe Element stehen lassen, sonst verliert das Suchfeld beim Tippen den Fokus.
+      if (this.blattEl.firstChild !== this.hinzu.el || this.blattEl.childNodes.length !== 1) {
+        leeren(this.blattEl);
+        this.blattEl.append(this.hinzu.el);
+      }
+      this.blattEl.classList.remove('versteckt');
+      document.body.classList.toggle('hof-blatt-offen', this.aktiv);
+      return;
+    }
     leeren(this.blattEl);
     let sichtbar = true;
     const feld = this.infoId ? this.felder.find((f) => f.id === this.infoId) : undefined;
@@ -427,6 +447,10 @@ class HofAnsicht {
         h('div', { class: 'hof-blatt-knoepfe' },
           h('button', { class: 'knopf-primaer', disabled: n === 0, onClick: () => this.erfassen([...this.gewaehlt]) }, t(n === 1 ? 'arbeitFuerEins' : 'arbeitFuerMehr', { n })),
           h('button', { class: 'knopf-sekundaer schmal', onClick: () => this.auswahlUmschalten(false) }, t('abbrechen'))),
+        ...(n >= 2
+          ? [h('button', { class: 'text-knopf hof-blatt-mehr', disabled: this.fuehrtZusammen, onClick: () => void this.zusammenfuehren() },
+            this.fuehrtZusammen ? t('zusammenfuehrenLaeuft') : `${t('zusammenfuehren')} (${t('felderMehr', { n })})`)]
+          : []),
       );
     } else if (feld) {
       const info = this.infos.get(feld.id);
@@ -446,11 +470,57 @@ class HofAnsicht {
       );
     } else if (this.basis && this.felder.length === 0 && !this.aufbauenLaeuft()) {
       this.blattEl.append(
-        leer('🌱', t('keineFelderTitel'), t('keineFelderText'), h('button', { class: 'knopf-primaer', onClick: () => navigieren('felder') }, t('zurFeldliste'))),
+        leer('🌱', t('keineFelderTitel'), t('keineFelderText'), h('div', { class: 'hof-blatt-knoepfe' },
+          h('button', { class: 'knopf-primaer', onClick: () => this.hinzufuegenStarten() }, t('felderAufKarte')),
+          h('button', { class: 'knopf-sekundaer schmal', onClick: () => navigieren('felder') }, t('zurFeldliste')))),
       );
     } else sichtbar = false;
     this.blattEl.classList.toggle('versteckt', !sichtbar);
     document.body.classList.toggle('hof-blatt-offen', sichtbar && this.aktiv);
+  }
+
+  // ------------------------------------------------------------ Felder hinzufügen und zusammenführen
+
+  private hinzufuegenStarten(): void {
+    if (!this.basis || this.hinzu) return;
+    this.panelSchliessen();
+    if (this.auswahlModus) this.auswahlUmschalten(false);
+    this.infoWaehlen(undefined);
+    this.hinzu = new FelderHinzufuegen(this.basis, {
+      felder: () => this.felder,
+      betrieb: () => this.betrieb,
+      beenden: (neu) => {
+        this.hinzu = undefined;
+        this.auswahlKnopfEl.classList.remove('versteckt');
+        if (neu.length === 1) this.infoWaehlen(neu[0]);
+        else this.blattAktualisieren();
+      },
+    });
+    this.auswahlKnopfEl.classList.add('versteckt');
+    this.blattAktualisieren();
+  }
+
+  private async zusammenfuehren(): Promise<void> {
+    const ids = [...this.gewaehlt];
+    if (ids.length < 2 || this.fuehrtZusammen) return;
+    this.fuehrtZusammen = true;
+    this.blattAktualisieren();
+    try {
+      const ergebnis = await felderZusammenfuehren(ids);
+      if (!ergebnis) return;
+      const { ziel, rueckgaengig } = ergebnis;
+      toast(t('zusammengefuehrt', { n: ids.length, name: ziel.name, flaeche: flaecheText(ziel.flaecheAren) }), {
+        text: t('rueckgaengig'), fn: () => void rueckgaengig(),
+      });
+      this.auswahlUmschalten(false);
+      this.infoWaehlen(ziel.id);
+    } catch (e) {
+      console.error('Felder zusammenführen:', e);
+      toast(t('zusammenfuehrenFehler'));
+    } finally {
+      this.fuehrtZusammen = false;
+      this.blattAktualisieren();
+    }
   }
 
   private aufbauenLaeuft(): boolean {
